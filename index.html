@@ -214,18 +214,7 @@ footer a:hover{text-decoration:underline}
 .install-banner .txt b{color:var(--dark2);display:block}
 .install-banner .txt span{font-size:13.5px;color:var(--muted)}
 .install-banner .close-x{background:none;border:0;font-size:20px;cursor:pointer;color:var(--muted);padding:4px 8px;min-height:auto}
-.pwa-sec{background:#fff}
-.pwa-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.pwa-card{border:1px solid #e0efec;border-radius:10px;padding:22px;background:#f8fcfb}
-.pwa-card h3{margin:0 0 10px;color:var(--heading);font-family:"Barlow Condensed",sans-serif;font-size:25px}
-.pwa-card p{margin:0 0 12px;color:#374151;font-size:15.5px}
-.pwa-card ol,.pwa-card ul{margin:0 0 14px;padding-left:22px;color:#263238;font-size:15.5px}
-.pwa-card li{padding:4px 0}
-.pwa-card code{background:#e7f5f2;padding:1px 6px;border-radius:4px;font-size:13.5px;word-break:break-all}
-.vercel-code{background:#0f2f38;color:#d7f3ee;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.55;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;margin:0 0 12px}
-.install-note{display:none;background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:12px 14px;font-size:14.5px;margin-top:12px}
-.install-note.show{display:block}
-@media (max-width:900px){.pwa-grid{grid-template-columns:1fr}.install-banner{bottom:76px}}
+@media (max-width:900px){.install-banner{bottom:76px}}
 
 /* ============================================================
    PREMIUM MOTION + FULL RESPONSIVE SYSTEM
@@ -749,57 +738,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);bo
   </div>
 </section>
 
-<!-- PWA & VERCEL DEPLOY -->
-<section class="pwa-sec" id="pwa-vercel">
-  <div class="wrap">
-    <h2 class="sec-title">Install This Site as an App (PWA)</h2>
-    <div class="sec-divider">📲</div>
-    <p class="sec-sub bn">এই সাইটটি এখন একটি <strong>PWA (Progressive Web App)</strong> — ফোন বা কম্পিউটারে অ্যাপের মতো ইনস্টল করা যায়, হোম স্ক্রিনে আইকন আসে, আর একবার খুললেই অনেক পেজ অফলাইনেও ক্যাশ থেকে খুলবে।</p>
-
-    <div class="pwa-grid">
-      <div class="pwa-card">
-        <h3 class="bn">📲 কীভাবে ইনস্টল করবে</h3>
-        <p><button class="btn" type="button" id="installBtnMain" style="width:100%">📲 অ্যাপ হিসেবে ইনস্টল করো</button></p>
-        <div class="install-note bn" id="installNote"></div>
-        <ul class="bn">
-          <li><strong>Android (Chrome):</strong> উপরের বোতামে চাপ দাও, অথবা Chrome-এর ⋮ মেনু থেকে <strong>“Install app / Add to Home screen”</strong> বেছে নাও।</li>
-          <li><strong>iPhone (Safari):</strong> নিচের <strong>Share</strong> বোতাম → <strong>“Add to Home Screen”</strong> → Add।</li>
-          <li><strong>কম্পিউটার (Chrome / Edge):</strong> ঠিকানা বারের ডান পাশের ইনস্টল আইকনে ক্লিক করো।</li>
-          <li>ইনস্টল হয়ে গেলে ইন্টারনেট ছাড়াও হোম স্ক্রিন থেকে অ্যাপটি খুলবে; জরুরি নম্বর <strong>01727687830</strong> সবসময় পেজে দেখা যাবে।</li>
-        </ul>
-        <p class="bn" style="margin:0">যা যা যোগ করা হয়েছে: রুটে <code>manifest.webmanifest</code> (নাম, টিল থিম রঙ <code>#009688</code>, স্ট্যান্ডঅ্যালোন ডিসপ্লে, <code>start_url</code> ও <code>scope</code> পুরো সাইট জুড়ে), <code>192 / 512 / maskable</code> আইকন, <code>apple-touch-icon</code>, রুটে সার্ভিস ওয়ার্কার <code>sw.js</code> (পেজসহ ক্যাশ + অফলাইন ফলব্যাক) আর ইনস্টল বোতাম।</p>
-      </div>
-
-      <div class="pwa-card">
-        <h3 class="bn">▲ Vercel-এ কীভাবে ডিপ্লয় করবে</h3>
-        <ol class="bn">
-          <li><strong>কোড GitHub-এ রাখো:</strong> এই প্রজেক্টের সব ফাইল — রুটে <code>index.html</code>, <code>sw.js</code> আর <code>manifest.webmanifest</code>, সাথে পুরো <code>assets/</code> ফোল্ডার (আইকন ও ছবি) — তোমার রেপো <strong>maishachowdhury471/roniraiyanhospital</strong>-তে পুশ করো। সার্ভিস ওয়ার্কার রুটে থাকায় তার স্কোপ পুরো সাইট জুড়ে হবে, তাই PWA সত্যিই ইনস্টল ও অফলাইনে কাজ করবে।</li>
-          <li><strong>Vercel-এ অ্যাকাউন্ট খোলো:</strong> <a href="https://vercel.com/signup" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">vercel.com/signup</a>-এ গিয়ে <strong>GitHub দিয়ে Sign Up / Login</strong> করো (আলাদা পাসওয়ার্ড লাগবে না)।</li>
-          <li><strong>প্রজেক্ট Import করো:</strong> Vercel Dashboard → <strong>Add New → Project</strong> → তোমার <code>roniraiyanhospital</code> রেপোর পাশে <strong>Import</strong> চাপ দাও।</li>
-          <li><strong>সেটিংস ঠিক রাখো:</strong> Framework Preset = <strong>Other</strong>, Root Directory = <code>./</code>, Build Command = <strong>খালি</strong>, Output Directory = <code>./</code> — এটা প্লেইন স্ট্যাটিক সাইট, কোনো বিল্ড লাগে না।</li>
-          <li><strong>Deploy চাপ দাও:</strong> ১ মিনিটের মধ্যে সাইট লাইভ হবে — <code>roniraiyanhospital.vercel.app</code>-এর মতো একটি ফ্রি লিংক পাবে। Vercel নিজে থেকেই <strong>HTTPS</strong> দেয়, তাই PWA ইনস্টল ও সার্ভিস ওয়ার্কার সেখানে পুরোপুরি কাজ করবে।</li>
-          <li><strong>নিজের ডোমেইন (চাইলে):</strong> Project → Settings → Domains-এ গিয়ে নিজের ডোমেইন যোগ করা যায়।</li>
-          <li><strong>পরে আপডেট:</strong> GitHub-এ নতুন কোড পুশ করলেই Vercel <strong>নিজে থেকে আবার ডিপ্লয়</strong> করে দেবে — আলাদা করে কিছু করতে হবে না।</li>
-        </ol>
-        <p class="bn"><strong>ঐচ্ছিক — <code>vercel.json</code>:</strong> রেপোর রুটে এই ফাইলটি রাখলে manifest ও সার্ভিস ওয়ার্কারের ক্যাশ-হেডার ঠিক থাকবে:</p>
-        <pre class="vercel-code" id="vercelJson">{
-  "cleanUrls": true,
-  "headers": [
-    { "source": "/manifest.webmanifest",
-      "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] },
-    { "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
-  ]
-}</pre>
-        <button class="btn btn-dark" type="button" id="copyVercelBtn">📋 vercel.json কপি করো</button>
-        <span class="bn" id="copyVercelMsg" style="margin-left:10px;color:var(--teal);font-weight:700"></span>
-        <p class="bn" style="margin-top:14px"><strong>CLI দিয়ে (বিকল্প):</strong> কম্পিউটারে <code>npm i -g vercel</code> → প্রজেক্ট ফোল্ডারে <code>vercel login</code> → <code>vercel --prod</code>।</p>
-        <p class="bn" style="margin:0"><strong>খেয়াল রাখো:</strong> সার্ভিস ওয়ার্কার <code>sw.js</code> আর ম্যানিফেস্ট <code>manifest.webmanifest</code> দুটোই প্রজেক্টের <strong>রুটে</strong> রাখা হয়েছে — তাই ম্যানিফেস্টের <code>start_url</code> ও <code>scope</code> পুরো সাইট (<code>./index.html</code>, <code>./</code>) জুড়ে, এবং সার্ভিস ওয়ার্কার <code>index.html</code>-সহ সব পেজ ক্যাশ করে অফলাইনে চালাতে পারে। ফাইল দুটো <code>assets/</code>-এর ভেতরে সরালে PWA ভেঙে যাবে, রুটেই রাখো।</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -886,7 +824,14 @@ if ('serviceWorker' in navigator) {
 var deferredPrompt = null;
 var installBanner = document.getElementById('installBanner');
 var installNote = document.getElementById('installNote');
-function showInstallNote(html) { if (installNote) { installNote.innerHTML = html; installNote.classList.add('show'); } }
+function showInstallNote(html) {
+  if (installNote) { installNote.innerHTML = html; installNote.classList.add('show'); return; }
+  if (installBanner) {
+    var span = installBanner.querySelector('.txt span');
+    if (span) span.innerHTML = html;
+    installBanner.classList.add('show');
+  }
+}
 function doInstall() {
   if (deferredPrompt) {
     deferredPrompt['prompt']();
@@ -903,8 +848,6 @@ function doInstall() {
     } else {
       showInstallNote('📲 ব্রাউজারের মেনু (⋮) থেকে <strong>“Install app”</strong> অথবা <strong>“Add to Home screen”</strong> বেছে নাও। Chrome / Edge-এ ঠিকানা বারের ইনস্টল আইকনেও ক্লিক করা যায়।');
     }
-    var sec = document.getElementById('pwa-vercel');
-    if (sec && !deferredPrompt) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 window.addEventListener('beforeinstallprompt', function (e) {
@@ -930,20 +873,6 @@ function updateOnlineStatus() {
 window.addEventListener('online', updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
 updateOnlineStatus();
-var copyBtn = document.getElementById('copyVercelBtn');
-if (copyBtn) copyBtn.addEventListener('click', function () {
-  var txt = document.getElementById('vercelJson').textContent;
-  var msg = document.getElementById('copyVercelMsg');
-  function done() { if (msg) { msg.textContent = '✅ কপি হয়েছে'; setTimeout(function(){ msg.textContent=''; }, 2500); } }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt); done(); });
-  } else { fallbackCopy(txt); done(); }
-  function fallbackCopy(t) {
-    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
-    ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
-  }
-});
-
 /* ---- Premium motion: scroll reveal, nav state, back-to-top, hero parallax ---- */
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
